@@ -1,0 +1,29 @@
+# Changelog / 更新日志
+
+## [v0.0.2](https://github.com/catherineruoxiwu/silver-and-river/releases/tag/v0.0.2) — 2026-12-20
+
+### 修复
+
+- 退出工位后再进入，已完成的配药、装片和扫描步骤不再重置。
+- 修正练习卷与真卷的高度比例、器材位置和观察角度不一致的问题。
+- 修复剪片头动画结束前点击片芯无响应的问题。
+- 修复镜头尚未切到晾片柜就显示挂片提示的问题。
+- 修复第五条底片只有四格却被拉伸到五格宽的问题。
+- 修复点击放大机特写的空白区域会直接退回房间全景的问题。
+- 修复曝光结束时立即点击导致镜头停在放大机下方的问题。
+- 修复试条洗好前提前显示模拟成片的问题。
+- 修复手机横屏下按钮间距不一致、部分控件被遮挡和小物件难以点中的问题。
+- 移除自由暗房中误显示的教学提示和目标高亮。
+
+### Fixed
+
+- Returning to a station no longer resets completed mixing, loading or scanning steps.
+- Matched cassette proportions, tool positions and camera angles between practice and real film loading.
+- Taps on the reel during leader trimming are now queued instead of ignored.
+- The hanging prompt no longer appears before the camera reaches the drying cabinet.
+- The final four frames no longer stretch to fill a five-frame row.
+- Clicking outside an enlarger close-up now returns to the enlarger instead of the room.
+- Clicking just after exposure no longer blocks the camera move to the trays.
+- Simulated print previews no longer appear before the test strip is processed.
+- Corrected uneven button spacing, obscured controls and small touch targets on phones in landscape.
+- Removed tutorial prompts and target highlights from Free Darkroom.

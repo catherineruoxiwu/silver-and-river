@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#253e36" />
     <link rel="icon" href="data:," />
     <title>银星照相馆 · Silver & River</title>
-    <script type="module" crossorigin src="./assets/index-CuIImyts.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-FwIConUX.css">
+    <script type="module" crossorigin src="./assets/index-qj4_NJ6f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C2fxS8CG.css">
   </head>
   <body>
     <main>
@@ -37,61 +37,69 @@
         <div class="glass"><canvas width="380" height="380"></canvas></div>
         <section class="guide">
           <b data-en="Grain focuser / Wide open at f/2.8">颗粒镜　/　全开光圈 f/2.8</b>
-          <output id="direction"></output>
-          <div class="scale"><i></i></div>
           <div class="turn">
             <button data-turn="-1" data-en="← Left">← 左拧</button
             ><button id="focused" data-en="Put away focuser">收起颗粒镜</button
             ><button data-turn="1" data-en="Right →">右拧 →</button>
           </div>
           <small
-            data-en="Drag in the lens or use the arrow keys to bring the grain into focus at the center mark."
-            >拖动镜中画面或按方向键微调放大机旋钮，指针对准中央细线。</small
+            data-en="Drag or tap the arrows. Judge the grain by eye, then put away the focuser to keep this setting."
+            >拖动镜面或点左右按钮，观察颗粒边缘。收起颗粒镜会保留当前设置。</small
           >
         </section>
       </div>
       <div id="review" hidden>
         <span></span>
         <button id="hang" data-en="Hang up &amp; keep printing">挂起 · 继续调机</button>
-        <section id="stripReview" hidden>
+        <section id="stripReview" class="bench-panel" hidden>
           <div class="ribbon" data-en="White light / Test strip">白光看样　/　试条</div>
-          <div class="proofs">
+          <div class="bench-scroll">
             <div>
-              <canvas
-                id="stripImage"
-                width="768"
-                height="590"
-                aria-label="黑卡分段曝光的真实试条"
-                data-en-label="Test strip exposed in steps with a black card"
-              ></canvas>
-              <div
-                id="doseChoices"
-                aria-label="试条各格曝光秒数"
-                data-en-label="Exposure times in seconds"
-              ></div>
-            </div>
-            <div>
-              <canvas
-                id="simulated"
-                width="256"
-                height="256"
-                aria-label="相同局部的模拟预览"
-                data-en-label="Simulated preview of the same detail"
-              ></canvas>
-              <output id="sampleLabel"></output>
+              <div class="proofs">
+                <div>
+                  <canvas
+                    id="stripImage"
+                    width="768"
+                    height="590"
+                    aria-label="黑卡分段曝光的真实试条"
+                    data-en-label="Test strip exposed in steps with a black card"
+                  ></canvas>
+                  <div
+                    id="doseChoices"
+                    aria-label="试条各格曝光秒数"
+                    data-en-label="Exposure times in seconds"
+                  ></div>
+                </div>
+                <div>
+                  <canvas
+                    id="simulated"
+                    width="256"
+                    height="256"
+                    aria-label="相同局部的模拟预览"
+                    data-en-label="Simulated preview of the same detail"
+                  ></canvas>
+                  <output id="sampleLabel"></output>
+                </div>
+              </div>
+              <p
+                data-en="Each band shows a different part of the scene. Compare the same detail at different times: a longer exposure makes a darker print."
+              >
+                试条每格的景物不同。切换秒数，看同一处的明暗变化：受光越久，相纸越黑。
+              </p>
             </div>
           </div>
-          <p
-            data-en="Each band shows a different part of the scene. Compare the same detail at different times: a longer exposure makes a darker print."
-          >
-            试条每格的景物不同。切换秒数，看同一处的明暗变化：受光越久，相纸越黑。
-          </p>
-          <button id="useSeconds" data-en="Choose a time to print" disabled>选一档印整张</button>
+          <div class="printActions">
+            <button id="useSeconds" data-en="Choose a time to print" disabled>选一档印整张</button>
+          </div>
         </section>
-        <section id="printReview" hidden>
+        <section id="printReview" class="bench-panel" hidden>
           <div class="ribbon" data-en="White light / Full print">白光看样　/　整张</div>
-          <div id="printChoices"></div>
-          <p id="printNote"></p>
+          <div class="bench-scroll">
+            <div>
+              <div id="printChoices"></div>
+              <p id="printNote"></p>
+            </div>
+          </div>
           <div class="printActions">
             <button id="reprint" data-en="Print again">再印一张</button>
             <button id="keepPrint" data-en="Keep this one">就留这张</button>
@@ -104,64 +112,69 @@
         <button id="back" data-en="Room view" hidden>退回暗房全景</button>
         <button id="help" aria-label="操作说明" data-en-label="Controls" title="操作说明（?）">?</button>
       </nav>
-      <dialog id="negatives">
+      <dialog id="negatives" class="bench-panel">
         <div class="ribbon" data-en="Silver Star Studio / 35 mm B&amp;W negatives">
           银 星 照 相 馆　/　135 黑白负片
         </div>
-        <div class="lightbox">
-          <div class="sleeves"></div>
-          <section>
-            <small>NO. 01　/　24 EXP.</small>
-            <h1 data-en="Weekend by the river">江边的周末</h1>
-            <canvas width="360" height="240"></canvas>
-            <div><span data-en="Positive preview · ">正像预览　·　</span><output></output></div>
-            <p
-              data-en="The dry film is cut into five strips. Choose a frame. Hold the strip by its edges and load it emulsion side down."
-            >
-              冲洗、晾干后已裁成五条。点选一帧，捏住齿孔边缘，将整条放入片夹，乳剂面朝下。
-            </p>
-          </section>
+        <div class="bench-scroll">
+          <div class="lightbox">
+            <div class="sleeves"></div>
+            <section>
+              <small>NO. 01　/　24 EXP.</small>
+              <h1 data-en="Weekend by the river">江边的周末</h1>
+              <canvas width="360" height="240"></canvas>
+              <div><span data-en="Positive preview · ">正像预览　·　</span><output></output></div>
+              <p
+                data-en="The dry film is cut into five strips. Choose a frame. Hold the strip by its edges and load it emulsion side down."
+              >
+                冲洗、晾干后已裁成五条。点选一帧，捏住齿孔边缘，将整条放入片夹，乳剂面朝下。
+              </p>
+            </section>
+          </div>
         </div>
         <footer>
           <button id="cancelFilm" data-en="Back">返回</button
           ><button id="loadFilm" data-en="Load carrier">装入片夹</button>
         </footer>
       </dialog>
-      <dialog id="manual">
+      <dialog id="manual" class="bench-panel">
         <div class="ribbon" data-en="✦ Silver Star Studio / Darkroom manual">
           ✦　银 星 照 相 馆　 /　暗房手册
         </div>
         <h1 data-en="Enlarger practice">放大机练习</h1>
-        <p
-          data-en="Open the negative sleeve (N), choose a frame and slide the carrier into the enlarger. Daylight follows local time. Press 4 to block it out and turn on the safelight."
-        >
-          点桌上的底片袋（N），从五条底片中选一帧，装夹后推入机头。室内光线跟随本地时间，4
-          键遮光并打开相纸安全灯。
-        </p>
-        <p
-          data-en="Drag the head to resize the image and the easel to position the paper. Open the grain focuser (F), then drag or press ← → to focus. Refocus after resizing. Use ◀ ▶ or [ ] for aperture. The three color filters are locked at zero for this session."
-        >
-          拖机头调倍率，拖遮幅板移相纸。点颗粒镜（F），按 ← → 或拖动调焦。改倍率后重新对焦。机身 ◀ ▶
-          调光圈，也可按 [ ]。这次黑白印相固定用中性光，黄、品红、青三钮锁在 0。
-        </p>
-        <p
-          data-en="Click the timer and turn its dial (− / + for one second). Toggle test strip mode (T) and press the red button (Space). The black card moves while the light is off. 1× / 2× changes playback speed only."
-        >
-          点计时器靠近，转动秒盘（− / +
-          调一秒），用拨杆切换试条（T），按红键曝光（空格）。黑卡在关灯时移位。计时器上的 1× / 2×
-          键只改变播放速度。
-        </p>
-        <p
-          data-en="B&amp;W RC paper at 20 °C. Rock gently: develop (1+9) for 60 s, stop (1+19) for 10 s, rapid fix (1+4) for 30 s, then wash for 2 min. Click each lit tray in order. The clock runs faster here. Choose a test strip time for the full print."
-        >
-          黑白 RC 相纸 · 20 °C，轻摇药盘。显影（1+9）60 秒、停显（1+19）10 秒、快速定影（1+4）30 秒、流水洗 2
-          分钟。依次点亮起的盘，按工艺时间加速播放。洗好试条选一档，再曝光整张。
-        </p>
-        <p
-          data-en="Drag to look around, scroll to zoom, WASD to move. Esc goes back. H hides hints. R discards the paper but keeps the negative and settings."
-        >
-          拖动空白处环顾，滚轮推近，W A S D 移动，Esc 返回。H 隐藏提示。R 放弃本张，保留底片和设置。
-        </p>
+        <div class="bench-scroll">
+          <div>
+            <p
+              data-en="Tap the negative sleeve (N), choose a frame and slide the carrier into the enlarger. Tap the light switch (4) to block daylight and turn on the safelight."
+            >
+              点桌上的底片袋（N），从五条底片中选一帧，装夹后推入机头。点灯光开关（4）遮光并打开相纸安全灯。
+            </p>
+            <p
+              data-en="Drag the head to resize and the easel to crop. Open the focuser (F), drag or use ← → and judge the grain by eye. The print keeps your focus. Refocus after resizing. Use ◀ ▶ or [ ] for aperture. Filters stay at zero."
+            >
+              拖机头调倍率，拖遮幅板移相纸。点颗粒镜（F），按 ← → 或拖动，观察颗粒判断清晰度。收镜后按所选焦点印相，改倍率后重新对焦。机身 ◀ ▶
+              调光圈，也可按 [ ]。这次黑白印相固定用中性光，黄、品红、青三钮锁在 0。
+            </p>
+            <p
+              data-en="Click the timer and turn its dial (− / + for one second). Toggle test strip mode (T) and press the red button (Space). Exposure runs in real time. The timer pauses while the lamp is off and the card moves."
+            >
+              点计时器靠近，转动秒盘（− / +
+              调一秒），用拨杆切换试条（T），按红键曝光（空格）。曝光按实际秒数计时，关灯移卡时暂停计时。
+            </p>
+            <p
+              data-en="B&amp;W RC paper at 20 °C. Rock gently: develop (1+9) for 60 s, stop (1+19) for 10 s, rapid fix (1+4) for 30 s, then wash for 2 min. Click each lit tray in order. The clock runs faster here. Choose a test strip time for the full print."
+            >
+              黑白 RC 相纸 · 20 °C，轻摇药盘。显影（1+9）60 秒、停显（1+19）10 秒、快速定影（1+4）30
+              秒、流水洗 2 分钟。依次点亮起的盘，按工艺时间加速播放。洗好试条选一档，再曝光整张。
+            </p>
+            <p
+              data-en="Drag to look around. Tap equipment to approach. Tap it again, tap empty space or press Esc to return to the enlarger. Only Room view returns to the whole room. WASD moves in room view. R discards the sheet but keeps settings. H hides hints; tap to restore."
+            >
+              拖动空白处环顾，点器材靠近。特写中再点器材、空白处或按 Esc 回到完整放大机。点「退回暗房全景」才回全景，可用 WASD 移动。R 放弃本张并保留设置，H 隐藏提示，轻点画面恢复。
+            </p>
+            <button id="hideHints" type="button" data-en="Hide hints · Tap to restore">隐藏提示 · 点画面恢复</button>
+          </div>
+        </div>
         <footer>
           <button id="reset" data-en="Start over">重新练习</button>
           <button id="close" data-en="Back to darkroom">回到暗房</button>
