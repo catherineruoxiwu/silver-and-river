@@ -1,22 +1,62 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
+    <link rel="modulepreload" href="./assets/three-Du8_fyur.js" crossorigin>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#253e36" />
     <link rel="icon" href="data:," />
     <title>银星照相馆 · Silver & River</title>
-    <script type="module" crossorigin src="./assets/index-qj4_NJ6f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C2fxS8CG.css">
+    <style>
+      #load {
+        position: fixed; inset: 0; z-index: 1000;
+        display: grid; place-content: center; justify-items: center; gap: 18px;
+        background: #172921; color: #fff1d5; text-align: center;
+        font: 22px/1.4 Georgia, 'Songti SC', serif; letter-spacing: .07em;
+      }
+      #load small { font: 14px/1.5 system-ui, sans-serif; color: #d8dccc; letter-spacing: normal }
+      #load i { width: 144px; height: 2px; background: #ffffff24; overflow: hidden }
+      #load i::before {
+        content: ''; display: block; width: 50%; height: 100%; background: #edcb8a;
+        animation: loading-light 1.4s ease-in-out infinite alternate;
+      }
+      @keyframes loading-light { to { transform: translateX(100%) } }
+      @media (prefers-reduced-motion: reduce) { #load i::before { animation: none; width: 100% } }
+      #load a { color: #edcb8a; font: 16px system-ui, sans-serif; padding: 10px }
+      #load:has(a:not([hidden])) i { display: none }
+      #load:lang(en) [lang=zh], #load:not(:lang(en)) [lang=en] { display: none }
+    </style>
+    <script type="module" crossorigin src="./assets/index-tdzk6N-F.js"></script>
   </head>
   <body>
-    <main>
+    <div id="load" role="status">
+      Silver &amp; River
+      <i aria-hidden="true"></i>
+      <small><span lang="zh">正在打开照相馆…</span><span lang="en">Opening the studio…</span></small>
+      <a hidden href=""><span lang="zh">重新加载</span><span lang="en">Reload</span></a>
+    </div>
+    <script>
+      const boot = document.getElementById('load')
+      try {
+        if ((new URLSearchParams(location.search).get('lang') || localStorage.getItem('silver-river.language')) === 'en')
+          document.documentElement.lang = 'en'
+      } catch {}
+      // An unavailable entry module cannot display its own error.
+      window.addEventListener('error', (event) => {
+        if (event.target instanceof HTMLScriptElement && boot.isConnected) {
+          boot.querySelector('small').textContent = document.documentElement.lang === 'en'
+            ? 'Check your connection and try again.' : '加载失败，请检查网络后重试。'
+          boot.querySelector('a').hidden = false
+        }
+      }, true)
+    </script>
+    <main hidden>
       <canvas
         id="scene"
         aria-label="银星照相馆暗房工作台，按问号查看操作"
         data-en-label="Silver Star Studio darkroom. Press ? for controls."
       ></canvas>
-      <div id="load" data-en="Silver Star Studio">银 星 照 相 馆</div>
       <div id="hint" role="status"></div>
       <div id="look"></div>
       <button id="approach" hidden></button>

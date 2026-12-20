@@ -1,5 +1,19 @@
 # Changelog / 更新日志
 
+## [v0.0.3](https://github.com/catherineruoxiwu/silver-and-river/releases/tag/v0.0.3) — 2026-12-20
+
+### 加载与性能
+
+- 修复慢网下打开照相馆长时间没有反馈的问题。加载时显示当前阶段，失败后可重试。
+- 开场不再等待三张装饰照片的原图，也不再提前搭建暗房。首屏压缩传输量从约 504 KB 降至 273 KB。
+- 复用街景模型和材质，降低手机端场景与工作台的渲染开销。扫描和放大仍使用原始底片。
+
+### Loading and performance
+
+- Added loading status and a retry option so a slow connection no longer looks like a frozen screen.
+- The opening scene no longer waits for full-size wall photos or builds the darkroom in advance. Compressed startup downloads dropped from about 504 KB to 273 KB.
+- Reused street models and textures and reduced rendering costs on phones. Scanning and printing still use the original negatives.
+
 ## [v0.0.2](https://github.com/catherineruoxiwu/silver-and-river/releases/tag/v0.0.2) — 2026-12-20
 
 ### 修复
