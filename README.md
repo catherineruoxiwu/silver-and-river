@@ -1,6 +1,6 @@
 # Silver & River · 银星照相馆
 
-**[Play in English](https://catherineruoxiwu.github.io/silver-and-river/?lang=en) · [中文试玩](https://catherineruoxiwu.github.io/silver-and-river/?lang=zh)** · [Download v0.0.3 / 下载](https://github.com/catherineruoxiwu/silver-and-river/releases/tag/v0.0.3) · [Changelog / 更新日志](CHANGELOG.md) · [Feedback / 反馈](https://github.com/catherineruoxiwu/silver-and-river/issues)
+**[Play in English](https://catherineruoxiwu.github.io/silver-and-river/?lang=en) · [中文试玩](https://catherineruoxiwu.github.io/silver-and-river/?lang=zh)** · [Download v0.0.4 / 下载](https://github.com/catherineruoxiwu/silver-and-river/releases/tag/v0.0.4) · [Changelog / 更新日志](CHANGELOG.md) · [Feedback / 反馈](https://github.com/catherineruoxiwu/silver-and-river/issues)
 
 **One roll, one print.** Develop a 24‑exposure roll of black-and-white film in your browser. Scan your favorite frame, then use the original negative to make a silver gelatin print.
 

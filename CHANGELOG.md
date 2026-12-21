@@ -1,5 +1,19 @@
 # Changelog / 更新日志
 
+## [v0.0.4](https://github.com/catherineruoxiwu/silver-and-river/releases/tag/v0.0.4) — 2026-12-21
+
+### 修复
+
+- 计时器提示不再挡住加减键。拖动旋钮时，松手不会触发曝光或退出特写。
+- 颗粒镜默认选取有纹理的中间调。点按或拖动负片小图可换取样点，不改变焦距。
+- 试条结果页可直接「重做试条」或按 T，重新调节光圈和曝光范围。底片、构图、机头高度和对焦保持不变。
+
+### Fixed
+
+- Timer hints no longer cover the controls. Releasing the dial after a drag won't start an exposure or close the view.
+- The grain focuser starts on a textured midtone. Tap or drag on the negative to sample another area without changing focus.
+- Choose **Redo test strip** or press T to adjust the aperture and exposure range without choosing a full-sheet time. The negative, crop, head height and focus stay in place.
+
 ## [v0.0.3](https://github.com/catherineruoxiwu/silver-and-river/releases/tag/v0.0.3) — 2026-12-20
 
 ### 加载与性能
